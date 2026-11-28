@@ -1,9 +1,9 @@
 ---
 name: gremlin-crew
-description: Run a multi-agent gremlin crew (orchestrator, research, implementation, review, QA, docs/PR writer) to build features faster and cheaper. Use whenever the user wants to implement something non-trivial across 3+ files, split work across subagents or across several coding harnesses or subscriptions, reduce token cost, or says "gremlin crew", "crew", "gremlins", "subagents", "mix and match models", "parallelize this", "plan then build". Works on any harness (Claude Code, Devin, Codex, OpenCode, Antigravity, Cursor, T3 Code) by mapping roles to whatever models the user has. Skip for tiny tasks.
+description: Run a multi-agent gremlin crew (orchestrator, research, implementation, review, QA, docs/PR writer) to build features faster and cheaper. Use whenever the user wants to implement something non-trivial across 3+ files, split work across subagents or across several coding harnesses or subscriptions, reduce token cost, or says "gremlin crew", "crew", "gremlins", "subagents", "mix and match models", "T3 Code", "parallelize this", "plan then build". Works on any harness (Claude Code, Devin, Codex, OpenCode, Antigravity, Cursor, T3 Code) by mapping roles to whatever models the user has. Skip for tiny tasks.
 ---
 
-# gremlin-crew
+# Gremlin Crew
 
 Strong model plans and decides. Cheap gremlins read and write. Real tests run before any LLM review.
 
@@ -12,8 +12,9 @@ Strong model plans and decides. Cheap gremlins read and write. Real tests run be
 - Touches fewer than 3 files, or you already know the code: **do it yourself, stop here.**
 - Otherwise continue.
 
-## 1. Build the roster (if .crew/roster.md doesn't exist, or is irrelevant
-Roles: `orchestrator`, `researcher`, `worker`, `reviewer`, `qa`,  (PR + docs, optional).
+## 1. Build the roster
+
+Roles: `orchestrator`, `researcher`, `worker`, `reviewer`, `qa`, `writer` (PR + docs, optional).
 
 Each role = **harness + model + effort**. Roles can use different harnesses and different subscriptions.
 
@@ -50,7 +51,8 @@ Each role reads only its input files and writes only its output file.
 **Launching another harness:**
 - If you can run it yourself (a CLI in a shell, a subagent tool), do it and wait for the output file.
 - If you can't, write the task file and tell the user exactly: which harness, which model, which file to feed it. Then stop and wait.
-- **T3 Code** is a control plane over harnesses the user already has. Check which one is signed in. One thread per role, each on its own provider/model, each in its own git worktree. The user starts the thread; you supply the task file. T3 provides the tools to execute subagents.
+- **T3 Code** is a control plane over harnesses the user already has (Codex, Claude Code, Cursor, Grok Build, OpenCode; check which are signed in). One thread per role, each on its own provider/model, each in its own git worktree. The user starts the thread; you supply the task file. T3 does not run models itself.
+- Harnesses T3 doesn't list (e.g. Devin): the user runs that role in its own UI, same repo or branch, same `.crew/` files.
 
 ## 3. Pipeline
 
